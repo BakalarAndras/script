@@ -1,0 +1,13 @@
+// ### Groovy Sample ###
+import com.liferay.journal.model.JournalArticle
+import com.liferay.journal.service.JournalArticleLocalServiceUtil
+import com.liferay.journal.service.JournalArticleServiceUtil
+long groupId = 20124;
+String articleId = "73517";
+int copyCount = 25000;
+JournalArticle article = JournalArticleLocalServiceUtil.getArticle(groupId, articleId)
+for(int i = 0; i < copyCount; i++) {
+JournalArticleServiceUtil.copyArticle(groupId, article.getArticleId(), "", true, article.getVersion());
+}
+number = com.liferay.portal.kernel.service.UserLocalServiceUtil.getUsersCount();
+out.println(number);
